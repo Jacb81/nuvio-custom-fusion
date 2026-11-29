@@ -1,0 +1,29 @@
+name: Publish Custom Fusion
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release
+        run: |
+          unzip -q nuvio-custom-fusion-v1.0.0.zip -d site
+          cd site
+          sha256sum --strict -c v1.0.0-SHA256SUMS.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
