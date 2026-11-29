@@ -22,9 +22,11 @@ jobs:
         run: |
           unzip -q nuvio-custom-fusion-v1.0.0.zip -d site
           unzip -q nuvio-custom-fusion-v1.0.1.zip -d site
+          unzip -q nuvio-custom-fusion-v1.0.2.zip -d site
           cd site
           sha256sum --strict -c v1.0.0-SHA256SUMS.txt
           sha256sum --strict -c v1.0.1-SHA256SUMS.txt
+          sha256sum --strict -c v1.0.2-SHA256SUMS.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
